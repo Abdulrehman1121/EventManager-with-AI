@@ -1,0 +1,30 @@
+name: Secure source checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+          cache: npm
+      - name: Install exact locked dependencies
+        run: npm ci
+      - name: TypeScript
+        run: npx tsc --noEmit
+      - name: Isolated tests
+        run: npm test
+      - name: Production build
+        env:
+          AUTH_SECRET: "CI_TEST_ONLY_d51fa0e927b846b082c0d834785f9e8b7c2a_8CA82B0"
+          PUBLIC_APP_ORIGIN: https://localhost.example
+          SEED_FIXTURES: 'false'
+        run: npm run build
+      - name: Dependency audit
+        run: npm audit --audit-level=high --omit=dev

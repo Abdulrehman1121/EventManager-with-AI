@@ -1,0 +1,9 @@
+# V15.1 incremental recovery — NO-GO
+
+Node 22.16.0, npm 10.9.2. Clean npm ci attempted in a separate directory with unchanged package and lockfile; registry DNS EAI_AGAIN, npm exit handler failure. Existing copied dependencies permit direct TypeScript check (exit 0), but Linux SWC is missing and npm run build exits 1. Chromium exists but no runnable production build; no browser acceptance or staging deployment.
+
+Changes: isolated per-file test databases and random secrets, inclusion of V14 tests, revised acquisition tests for fail-closed transport and publication, honest quality scoring. Five failing subtests plus two failed parent suites resolved. Orders GET now checks ownership and finance permission; rental creation starts pending/unpaid rather than confirmed/paid; removed invented customer phone fallback in orders. Generic booking payment mutation now denied. Removed unused pilot import. Added two static source guardrails, not HTTP tests. No database migration or production data changes. Existing backup retained.
+
+Unfinished: secure acquisition transport, extraction, authorization and publication; offline financial reconciliation, refunds and settlements; server-derived order prices, inventory and idempotency; full dashboard CRUD, AI and category integration, CSRF/rate limiting audit, browser tests, deployment and monitoring. Do not launch. Existing containment restrictions remain. No external supplier or gateway contacted.
+
+Reproduce on network-enabled Linux Node 22: npm ci; configure strong AUTH_SECRET and isolated MEHFILO_DB_PATH; npx tsc --noEmit; npm test; npm run build. Resolve remaining engineering and run real browser acceptance before deployment. Evidence in evidence/v151. Existing database contains private records; keep archive private. Do not use production data in tests.

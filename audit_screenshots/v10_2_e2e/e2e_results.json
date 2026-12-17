@@ -1,0 +1,193 @@
+{
+  "customerJourney": {
+    "status": "PASSED",
+    "steps": [
+      {
+        "stepName": "Home Page Title Verified",
+        "passed": true,
+        "details": "Mehfilo — Pakistan’s All-in-One Event Marketplace & AI Planner",
+        "timestamp": "2026-10-19T09:59:11.189Z"
+      },
+      {
+        "stepName": "Customer Signup & Dashboard Redirect",
+        "passed": true,
+        "details": "http://localhost:3000/dashboard",
+        "timestamp": "2026-10-19T09:59:18.763Z"
+      },
+      {
+        "stepName": "Navbar Displays Authenticated User State",
+        "passed": true,
+        "details": "Ayesha Test 952146 Customer AT",
+        "timestamp": "2026-10-19T09:59:24.141Z"
+      },
+      {
+        "stepName": "AI Event Planner Rendered",
+        "passed": true,
+        "details": "Plan Your Event in 60 Seconds",
+        "timestamp": "2026-10-19T09:59:40.156Z"
+      },
+      {
+        "stepName": "Marketplace Listings Visible",
+        "passed": true,
+        "details": "Found 24 listings",
+        "timestamp": "2026-10-19T09:59:51.144Z"
+      },
+      {
+        "stepName": "Listing Detail Page Loaded",
+        "passed": true,
+        "details": "The Grand Imperial Marquee & Royal Banquet",
+        "timestamp": "2026-10-19T09:59:55.618Z"
+      },
+      {
+        "stepName": "Buyer Invoices Section Accessible",
+        "passed": true,
+        "details": "",
+        "timestamp": "2026-10-19T09:59:58.759Z"
+      },
+      {
+        "stepName": "Logout Triggered via API",
+        "passed": true,
+        "details": "",
+        "timestamp": "2026-10-19T09:59:58.901Z"
+      },
+      {
+        "stepName": "Navbar Restored to Public Sign In/Up State",
+        "passed": true,
+        "details": "",
+        "timestamp": "2026-10-19T10:00:04.003Z"
+      },
+      {
+        "stepName": "Protected Dashboard Redirects to Login After Logout",
+        "passed": true,
+        "details": "http://localhost:3000/login?redirect=%2Fdashboard",
+        "timestamp": "2026-10-19T10:00:05.694Z"
+      }
+    ]
+  },
+  "vendorJourney": {
+    "status": "PASSED",
+    "steps": [
+      {
+        "stepName": "Vendor Login Redirect",
+        "passed": true,
+        "details": "http://localhost:3000/login?redirect=/dashboard/vendor/overview",
+        "timestamp": "2026-10-19T10:00:08.762Z"
+      },
+      {
+        "stepName": "Vendor Dashboard Overview Rendered",
+        "passed": true,
+        "details": "",
+        "timestamp": "2026-10-19T10:00:16.747Z"
+      },
+      {
+        "stepName": "Vendor Listings Section Rendered",
+        "passed": true,
+        "details": "",
+        "timestamp": "2026-10-19T10:00:20.995Z"
+      },
+      {
+        "stepName": "Vendor Invoices Section Rendered",
+        "passed": true,
+        "details": "",
+        "timestamp": "2026-10-19T10:00:25.347Z"
+      }
+    ]
+  },
+  "adminJourney": {
+    "status": "PASSED",
+    "steps": [
+      {
+        "stepName": "Admin Login Redirect",
+        "passed": true,
+        "details": "http://localhost:3000/login?redirect=/admin",
+        "timestamp": "2026-10-19T10:00:29.602Z"
+      },
+      {
+        "stepName": "Admin Dashboard Page Loaded",
+        "passed": true,
+        "details": "",
+        "timestamp": "2026-10-19T10:00:38.626Z"
+      },
+      {
+        "stepName": "Admin API Authorization & Metrics Loaded",
+        "passed": true,
+        "details": "Status: 200",
+        "timestamp": "2026-10-19T10:00:41.653Z"
+      }
+    ]
+  },
+  "securityIsolation": {
+    "status": "PASSED",
+    "steps": [
+      {
+        "stepName": "Unauthenticated User Blocked from Admin Dashboard",
+        "passed": true,
+        "details": "http://localhost:3000/admin",
+        "timestamp": "2026-10-19T10:00:44.362Z"
+      },
+      {
+        "stepName": "Unauthenticated Access to /api/admin returns 401",
+        "passed": true,
+        "details": "Status: 401",
+        "timestamp": "2026-10-19T10:00:44.393Z"
+      },
+      {
+        "stepName": "Customer Role Blocked from Admin API with 403",
+        "passed": true,
+        "details": "Status: 403",
+        "timestamp": "2026-10-19T10:00:44.563Z"
+      },
+      {
+        "stepName": "Forged Cryptographic Signature Rejected",
+        "passed": true,
+        "details": "",
+        "timestamp": "2026-10-19T10:00:44.605Z"
+      }
+    ]
+  },
+  "responsiveViewports": {
+    "status": "PASSED",
+    "steps": [
+      {
+        "stepName": "Viewport 360x740 Render Verified",
+        "passed": true,
+        "details": "viewport_mobile_360_home.png",
+        "timestamp": "2026-10-19T10:00:46.373Z"
+      },
+      {
+        "stepName": "Viewport 390x844 Render Verified",
+        "passed": true,
+        "details": "viewport_mobile_390_home.png",
+        "timestamp": "2026-10-19T10:00:48.853Z"
+      },
+      {
+        "stepName": "Viewport 768x1024 Render Verified",
+        "passed": true,
+        "details": "viewport_tablet_768_home.png",
+        "timestamp": "2026-10-19T10:00:52.861Z"
+      },
+      {
+        "stepName": "Viewport 1440x900 Render Verified",
+        "passed": true,
+        "details": "viewport_desktop_1440_home.png",
+        "timestamp": "2026-10-19T10:00:55.321Z"
+      }
+    ]
+  },
+  "screenshots": [
+    "01_customer_home.png",
+    "02_customer_signed_up_dashboard.png",
+    "03_ai_planner_page.png",
+    "04_marketplace_desktop.png",
+    "05_listing_detail.png",
+    "06_buyer_invoices.png",
+    "07_vendor_dashboard_overview.png",
+    "08_vendor_listings.png",
+    "09_vendor_invoices.png",
+    "10_admin_dashboard.png",
+    "viewport_mobile_360_home.png",
+    "viewport_mobile_390_home.png",
+    "viewport_tablet_768_home.png",
+    "viewport_desktop_1440_home.png"
+  ]
+}

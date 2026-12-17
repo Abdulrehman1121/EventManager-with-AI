@@ -1,4 +1,4 @@
-# Dependencies and builds
+# Node modules & build
 node_modules/
 .next/
 .next-dev/
@@ -7,20 +7,20 @@ build/
 dist/
 
 # Environment files
-.env*
-!.env.example
+.env*.local
 
 # Logs
 npm-debug.log*
 yarn-debug.log*
-*.log
+yarn-error.log*
+.pnpm-debug.log*
 
-# Local databases
-data/
-
-# TypeScript build info
-*.tsbuildinfo
-
-# OS files
+# OS Files
 .DS_Store
 Thumbs.db
+
+# TypeScript Build Info
+*.tsbuildinfo
+
+# Local SQLite databases
+data/

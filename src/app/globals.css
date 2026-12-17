@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #065F46;
+  --color-forest-hover: #044E39;
+  --color-emerald-deep: #0F5132;
+  --color-ivory: #FAF9F6;
+  --color-stone-soft: #F3F1EB;
+  --color-stone-border: #E5E2D9;
+  --color-text-dark: #1F2933;
+  --color-text-secondary: #667085;
+  --color-amber-subtle: #B45309;
+}
+
+@layer base {
+  :root {
+    --primary-forest: #065F46;
+    --deep-emerald: #0F5132;
+    --warm-ivory: #FAF9F6;
+    --soft-stone: #F3F1EB;
+    --stone-border: #E5E2D9;
+    --dark-text: #1F2933;
+    --secondary-text: #667085;
+    --subtle-amber: #B45309;
+  }
+
+  body {
+    background-color: var(--warm-ivory);
+    color: var(--dark-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  /* Accessible focus indicators */
+  *:focus-visible {
+    outline: 2px solid var(--primary-forest);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F1EB;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1CDC2;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #065F46;
+}
+
+/* Urdu Typography & RTL Enhancements */
+.urdu-text {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', -apple-system, sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+/* Reusable Design Tokens & Component Utilities */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #065F46;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.btn-primary:hover {
+  background-color: #044E39;
+  box-shadow: 0 4px 12px -2px rgba(6, 95, 70, 0.25);
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #F3F1EB;
+  color: #1F2933;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-secondary:hover {
+  background-color: #E7E3D8;
+}
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #FFFFFF;
+  color: #1F2933;
+  border: 1px solid #E5E2D9;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-outline:hover {
+  background-color: #FAF9F6;
+  border-color: #065F46;
+  color: #065F46;
+}
+
+/* Glassmorphism & Surface Tokens */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 226, 217, 0.85);
+}
+
+.card-subtle {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E2D9;
+  border-radius: 1rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-subtle:hover {
+  border-color: #CFCABF;
+  box-shadow: 0 8px 24px -6px rgba(31, 41, 51, 0.06);
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #F3F1EB 25%, #FAF9F6 50%, #F3F1EB 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+/* ─── Premium Dropdown / Select Styles ─────────────────────── */
+
+/* Navbar dropdown slide-in */
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* Global styled <select> — works without JS, fully accessible */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem !important;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+select:focus {
+  outline: none;
+  border-color: #065F46 !important;
+  box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.12), 0 1px 3px rgba(0,0,0,0.06);
+}
+
+select:hover:not(:focus) {
+  border-color: #CFCABF;
+  background-color: #FAF9F6;
+}
+
+/* Compact selects (sort, filter chips) */
+select.select-sm {
+  padding: 0.375rem 2rem 0.375rem 0.75rem !important;
+  font-size: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #E5E2D9;
+  background-color: #FAF9F6;
+  color: #1F2933;
+  font-weight: 600;
+}
+
+/* Full-width form selects */
+select.select-form {
+  padding: 0.625rem 2.5rem 0.625rem 0.875rem !important;
+  font-size: 0.8125rem;
+  border-radius: 0.875rem;
+  border: 1.5px solid #E5E2D9;
+  background-color: #FAF9F6;
+  color: #1F2933;
+  font-weight: 500;
+  width: 100%;
+}
+
+/* Label + select wrapper for inline controls */
+.select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.select-field label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #667085;
+}
+
+/* Hero search bar selects — seamless transparent look */
+.hero-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-color: transparent;
+  padding-right: 1.5rem !important;
+  width: 100%;
+  outline: none;
+  cursor: pointer;
+  color: #1F2933;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  border: none;
+}
+.hero-select:focus { outline: none; box-shadow: none; }
+
+/* Custom dropdown list (JS-driven panels) */
+.dropdown-panel {
+  background: #fff;
+  border: 1px solid #E5E2D9;
+  border-radius: 1rem;
+  box-shadow: 0 20px 48px -12px rgba(31,41,51,0.12), 0 4px 12px -4px rgba(31,41,51,0.06);
+  overflow: hidden;
+  animation: dropdownIn 0.18s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #1F2933;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+.dropdown-item:hover {
+  background-color: #FAF9F6;
+}
+.dropdown-item.active {
+  color: #065F46;
+  font-weight: 700;
+  background-color: rgba(6,95,70,0.06);
+}
+
+/* ─── Scroll Reveal Animations ───────────────────────────────── */
+/* .sr-pending hides elements below the fold. IntersectionObserver adds */
+/* .sr-visible when the element enters the viewport. */
+
+.sr-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sr-pending {
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.sr-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Reduced motion: immediately reveal all sr elements */
+@media (prefers-reduced-motion: reduce) {
+  .sr-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
